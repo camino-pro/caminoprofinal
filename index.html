@@ -307,6 +307,15 @@ body{
 .sello{display:inline-flex;align-items:center;gap:8px;justify-self:start;padding:.3rem .8rem .34rem;background:#fff;border:2px solid var(--tinta);border-radius:999px;font-size:.92rem;font-weight:800;font-stretch:112%;line-height:1.1}
 .sello i{width:10px;height:10px;border-radius:50%;background:var(--bordo)}
 .sello--vacio{background:transparent;border-style:dashed}
+.sello--agotado{background:var(--tinta);color:#fff}
+.ticket--agotada .ticket__stub{background:#d9d4c7}
+.ticket--agotada .dias{position:relative;width:fit-content}
+.ticket--agotada .dia{opacity:.55}
+.cruz{position:absolute;inset:-6px -8px;width:calc(100% + 16px);height:calc(100% + 12px);pointer-events:none;overflow:visible}
+.cruz line{stroke:#d21f2b;stroke-width:8px;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.agotado-stamp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-8deg);padding:.25rem .9rem .3rem;background:#fff;color:#d21f2b;border:3px solid #d21f2b;border-radius:8px;font-size:clamp(1.4rem,5vw,1.9rem);font-weight:900;font-stretch:118%;letter-spacing:.04em;text-transform:uppercase;line-height:1;white-space:nowrap}
+.tdesc{margin-top:12px;font-size:1rem;line-height:1.45;color:var(--tinta-2)}
+.btn--off{background:#e6e2d8;color:#7a766d;border-color:#b9b4a8;cursor:not-allowed;box-shadow:none}
 .dias{display:flex;flex-wrap:wrap;gap:12px}
 .dia{display:flex;flex-direction:column;align-items:center;min-width:86px;padding:8px 16px 9px;background:#fff;border:2px solid var(--tinta);border-radius:12px;box-shadow:3px 3px 0 var(--tinta)}
 .dia b{font-size:clamp(2.5rem,9vw,3.2rem);font-weight:900;font-stretch:125%;line-height:1;letter-spacing:-.02em}
@@ -390,7 +399,7 @@ body{
 /* ---------- video hero ---------- */
 .vid-hero{position:relative;width:100%;background:#000;overflow:hidden}
 .vid-hero__wrap{position:relative;width:100%;padding-bottom:56.25%}
-.vid-hero__video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.vid-hero__video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#0e3320}
 @media (max-width:699px){
   .vid-hero__wrap{padding-bottom:75%}
 }
@@ -436,6 +445,8 @@ body{
 
 </style>
 <noscript><style>.tele .dib{stroke-dashoffset:0!important;animation:none!important}.tele .nota{opacity:1!important;animation:none!important}</style></noscript>
+<link rel="preconnect" href="https://www.dropbox.com" crossorigin>
+<link rel="preconnect" href="https://uc.dropboxusercontent.com" crossorigin>
 </head>
 <body>
 
@@ -497,7 +508,7 @@ body{
 <!-- ============ VIDEO HERO ============ -->
 <section class="vid-hero" id="inicio-vid" aria-label="Video del Campus Camino Pro">
   <div class="vid-hero__wrap">
-    <video class="vid-hero__video" autoplay muted loop playsinline preload="none" aria-label="Highlights del Campus Camino Pro">
+    <video class="vid-hero__video" autoplay muted loop playsinline preload="auto" aria-label="Highlights del Campus Camino Pro">
       <source src="https://www.dropbox.com/scl/fi/bdprr1n51sf5ljrl2wlgk/1008.mp4?rlkey=o4xawi834qbu98darpprpwz6s&st=xqiqj1b0&raw=1" type="video/mp4">
     </video>
   </div>
@@ -694,18 +705,6 @@ body{
         <p>Para ver las fechas y reservar, escribinos por WhatsApp al <a class="link" href="https://api.whatsapp.com/send/?phone=5491173584818&amp;text=Hola%2C+quiero+reservar+un+lugar+para+el+Campus&amp;type=phone_number&amp;app_absent=0">+54 9 11 7358-4818</a>.</p>
       </noscript>
     </div>
-    <article class="combo" aria-labelledby="h-combo">
-      <div class="combo__info">
-        <span class="combo__tag">Combo 2 campus</span>
-        <h3 class="combo__t" id="h-combo">Vení a los dos y ahorrá $35.000</h3>
-        <p class="combo__sub">Campus + Scouting Cup (14 al 17) + Campus Camino Pro (19 y 20). 6 días entrenando con nosotros.</p>
-        <p class="combo__nota">Válido para jugadores de 10 a 16 años.</p>
-      </div>
-      <div class="combo__cta">
-        <p class="combo__precio"><s>$175.000</s> <strong>$140.000 <small>ARS</small></strong></p>
-        <a class="btn btn--block btn--amarillo" href="https://api.whatsapp.com/send/?phone=5491173584818&amp;text=Hola%2C+quiero+reservar+el+combo+de+los+2+campus+%2814+al+17+y+19+y+20+de+diciembre%29&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>Reservar el combo por WhatsApp</a>
-      </div>
-    </article>
     <h3 class="pasos__t">Así se reserva</h3>
     <ol class="pasos pasos--ok">
       <li><span class="n">1</span><p>Escribinos por WhatsApp desde el botón de la fecha que elijas.</p></li>
@@ -816,6 +815,14 @@ body{
 </a>
 
 <script>
+(function () {
+  var v = document.querySelector(".vid-hero__video");
+  var img = document.querySelector('img[alt^="Vista aérea del Estadio"]');
+  if (v && img && !v.poster) v.poster = img.currentSrc || img.src;
+  if (v) { var p = v.play && v.play(); if (p && p.catch) p.catch(function () {}); }
+})();
+</script>
+<script>
 /* ============================================================
    CAMINO: lo único que hace falta editar para actualizar la web
    ------------------------------------------------------------
@@ -839,7 +846,7 @@ const CAMINO = {
     {
       numero: 3,
       nombre: "Campus + Scouting Cup",
-      estado: "abierta",
+      estado: "agotada",
       inicio: "2026-12-14T08:00:00-03:00",
       aConfirmar: false,
       dias: [14, 15, 16, 17],
@@ -866,8 +873,24 @@ const CAMINO = {
       duracion: "2:30hs por día",
       precio: "$80.000 ARS",
       cupos: 40,
-      ocupados: 22,
+      ocupados: 35,
       mensajeWA: "Hola, quiero reservar un lugar para el Campus del 19 y 20 de diciembre"
+    },
+    {
+      numero: 5,
+      nombre: "Pretemporada Camino Pro",
+      estado: "abierta",
+      dias: [15, 16, 17],
+      mes: "enero",
+      anio: 2027,
+      sede: "Estadio España",
+      grupos: "6–8 / 8–10 / 11–13 / 14–17 años",
+      duracion: "3 días",
+      precio: "$85.000 ARS",
+      cupos: 37,
+      ocupados: 0,
+      descripcion: "3 días para vivir el fútbol como un profesional, en el Estadio de Deportivo Español. Juegues en un club o simplemente te guste la pelota, vas a entrenar con un jugador profesional y con la metodología PSICOM (la que usan las inferiores europeas). Vas a mejorar tu técnica, pensar más rápido y sentir de verdad lo que es una pretemporada desde adentro.",
+      mensajeWA: "Hola, quiero reservar un lugar para la Pretemporada Camino Pro del 15, 16 y 17 de enero"
     }
   ]
 };
@@ -907,11 +930,14 @@ const CAMINO = {
 
   /* ---------- tickets de fechas ---------- */
   function ticket(e) {
-    var libres = Math.max(0, e.cupos - e.ocupados);
-    var proxima = e.estado !== "abierta";
+    var agotada = e.estado === "agotada";
+    var libres = agotada ? 0 : Math.max(0, e.cupos - e.ocupados);
+    var proxima = e.estado !== "abierta" && !agotada;
     var hayLugar = !proxima && libres > 0;
 
-    var sello = proxima
+    var sello = agotada
+      ? '<span class="sello sello--agotado">Agotado</span>'
+      : proxima
       ? '<span class="sello sello--vacio">Próximamente</span>'
       : '<span class="sello"><i></i>Próximo</span>';
 
@@ -921,29 +947,32 @@ const CAMINO = {
     } else {
       stub = '<div class="dias">' + e.dias.map(function (d) {
         return '<div class="dia"><b>' + d + "</b><span>" + DIA_CORTO[dow(e, d)] + "</span></div>";
-      }).join("") + '</div><p class="stub__fecha">' + esc(e.mes + " de " + e.anio) + "</p>";
+      }).join("") + (agotada ? '<svg class="cruz" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="2" y1="4" x2="98" y2="96"/><line x1="98" y1="4" x2="2" y2="96"/></svg><span class="agotado-stamp">Agotado</span>' : "") + '</div><p class="stub__fecha">' + esc(e.mes + " de " + e.anio) + "</p>";
     }
 
-    var quedan = libres > 0
+    var quedan = agotada ? "<strong>Cupos agotados</strong>" : libres > 0
       ? "Quedan <strong>" + libres + " lugares disponibles</strong>"
       : "<strong>Sin lugares disponibles</strong>";
     var texto = e.mensajeWA || ("Hola, quiero reservar un lugar para el Campus del " + fechaTexto(e));
     if (!proxima && libres <= 0) texto = "Hola, quiero anotarme en la lista de espera del Campus del " + fechaTexto(e);
     var etiqueta = hayLugar ? "Reservar por WhatsApp" : "Anotarme en lista de espera";
 
-    return '<article class="ticket ' + (proxima ? "ticket--proxima" : "ticket--abierta") + '">' +
+    var boton = agotada
+      ? '<span class="btn btn--block btn--off" aria-disabled="true">Agotado</span>'
+      : '<a class="btn btn--block' + (hayLugar ? "" : " btn--papel") + '" href="' + esc(wa(texto)) + '" target="_blank" rel="noopener">' +
+          '<svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>' + etiqueta + "</a>";
+    return '<article class="ticket ' + (agotada ? "ticket--agotada" : proxima ? "ticket--proxima" : "ticket--abierta") + '">' +
       '<div class="ticket__stub">' + sello + stub + "</div>" +
       '<div class="ticket__main">' +
         '<h3><span class="ed">Campus #' + esc(e.numero) + '</span> <span class="nom">' + esc(e.nombre) + "</span></h3>" +
+        (e.descripcion ? '<p class="tdesc">' + esc(e.descripcion) + "</p>" : "") +
         '<dl class="tdatos">' +
           "<div><dt>Sede</dt><dd>" + esc(e.sede) + "</dd></div>" +
           "<div><dt>Grupos</dt><dd>" + esc(e.grupos) + "</dd></div>" +
           "<div><dt>Duración</dt><dd>" + esc(e.duracion) + "</dd></div>" +
           '<div class="precio"><dt>Precio</dt><dd>' + esc(e.precio) + "</dd></div>" +
         "</dl>" +
-        '<p class="quedan">' + quedan + "</p>" +
-        '<a class="btn btn--block' + (hayLugar ? "" : " btn--papel") + '" href="' + esc(wa(texto)) + '" target="_blank" rel="noopener">' +
-          '<svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>' + etiqueta + "</a>" +
+        '<p class="quedan">' + quedan + "</p>" + boton +
       "</div></article>";
   }
 
